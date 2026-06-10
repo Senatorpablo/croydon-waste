@@ -1690,7 +1690,9 @@ function checkPostcode(val) {
     showPostcodeSuccess(match.code, match.area);
   } else if (val.length >= 2) {
     resultEl.className = "postcode-result error";
-    resultEl.innerHTML = `❌ Sorry — <strong>${val}</strong> isn't in our coverage area yet. <a href="#contact" style="color:#c62828;text-decoration:underline;">Contact us</a> and we'll see what we can do.`;
+    // Escape val to prevent XSS before inserting into innerHTML
+    const safeVal = val.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    resultEl.innerHTML = `❌ Sorry — <strong>${safeVal}</strong> isn't in our coverage area yet. <a href="#contact" style="color:#c62828;text-decoration:underline;">Contact us</a> and we'll see what we can do.`;
   }
   suggestionsEl.classList.remove("show");
 }
